@@ -37,8 +37,7 @@ if file:
     st.metric("CTR", f"{ctr:.2f}")
     st.write("Possible cardiomegaly" if ctr > 0.5 else "Normal range")
 
-    
-        from skimage.morphology import convex_hull_image
+    from skimage.morphology import convex_hull_image
     thorax = convex_hull_image(heart | lungs)
     st.metric("Heart area / chest area (approx.)", f"{heart.sum() / thorax.sum():.2f}")
 
